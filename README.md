@@ -12,11 +12,11 @@ A modern, feature-rich terminal emulator built in Python, featuring a sleek web 
 
 *A live demo of this project is hosted on Render. Try it out here!*
 
-**[➡️ Launch Web Terminal](https://your-demo-link-here.onrender.com)**
+**[➡️ Launch Web Terminal](https://synapse-ai-terminal.onrender.com)**
 
 ---
 
-![Synapse Web Interface](https://i.imgur.com/your-screenshot-link.png)
+![Synapse Web Interface](<img width="1489" height="866" alt="Screenshot 2025-09-23 093054" src="https://github.com/user-attachments/assets/667a651a-fd9e-4931-aacf-ce5231b62557" />)
 
 ## 🚀 What This Project Does
 
