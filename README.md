@@ -16,7 +16,7 @@ A modern, feature-rich terminal emulator built in Python, featuring a sleek web 
 
 ---
 
-![Synapse Web Interface](<img width="1489" height="866" alt="Screenshot 2025-09-23 093054" src="https://github.com/user-attachments/assets/667a651a-fd9e-4931-aacf-ce5231b62557" />)
+![Synapse Web Interface](https://i.postimg.cc/Kjtdw7qk/Screenshot-2025-09-23-093054.png)
 
 ## 🚀 What This Project Does
 
