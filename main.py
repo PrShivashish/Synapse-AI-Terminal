@@ -1,8 +1,7 @@
 import argparse
 import os
-import re
 from flask import Flask, request, jsonify, render_template
-from terminal.shell import Shell
+from terminal.preview import run_preview
 
 # --- Create the Flask app instance globally ---
 base_dir = os.path.dirname(__file__)
@@ -11,7 +10,7 @@ app = Flask(
     template_folder=os.path.join(base_dir, 'templates'),
     static_folder=os.path.join(base_dir, 'static')
 )
-shell = Shell()
+app.config["MAX_CONTENT_LENGTH"] = 4096
 
 # --- Define the web routes ---
 @app.route('/')
@@ -20,24 +19,16 @@ def index():
 
 @app.route('/execute', methods=['POST'])
 def execute():
-    data = request.get_json() or {}
-    command = data.get('command', '')
-    
-    # Set a flag to indicate we're in web mode
-    os.environ['TERMINAL_MODE'] = 'web'
-    
-    output = shell.run_command(command)
-    
-    # Clean up ANSI escape codes for web display
-    ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
-    clean_output = ansi_escape.sub('', output)
-    
-    cwd = os.getcwd()
-    return jsonify({'output': clean_output, 'cwd': cwd})
+    data = request.get_json(silent=True)
+    command = data.get("command") if isinstance(data, dict) else None
+    if not isinstance(command, str) or not command.strip() or len(command) > 256:
+        return jsonify(output="Error: Enter a command of 1 to 256 characters.", cwd="/demo"), 400
+    return jsonify(output=run_preview(command), cwd="/demo")
+
 
 @app.route('/cwd', methods=['GET'])
 def get_cwd():
-    return jsonify({'cwd': os.getcwd()})
+    return jsonify(cwd="/demo")
 
 # --- Main function to handle CLI vs. Web mode ---
 def main():
@@ -49,15 +40,16 @@ def main():
 
     if args.mode == 'cli':
         # Create a new shell instance for the CLI to avoid conflicts
+        from terminal.shell import Shell
         cli_shell = Shell()
         cli_shell.run()
     else:
         # For web mode, the Gunicorn server will run the global 'app' instance
         # This part is for local development only
         port = int(os.environ.get('PORT', 5000))
-        host = '0.0.0.0'
+        host = os.getenv('SYNAPSE_BIND', '127.0.0.1')
         print(f"Starting Flask app for local development on http://{host}:{port}")
-        app.run(host=host, port=port, debug=True)
+        app.run(host=host, port=port, debug=False)
 
 if __name__ == '__main__':
     main()

@@ -18,6 +18,16 @@ A modern, feature-rich terminal emulator built in Python, featuring a sleek web 
 
 ![Synapse Web Interface](https://i.postimg.cc/Kjtdw7qk/Screenshot-2025-09-23-093054.png)
 
+## Choose an execution mode
+
+Use `python main.py --mode web` for a read-only tutorial at `http://127.0.0.1:5000`. Try `ls`, `cat notes.txt` or `grep tests`. Results come from an in-memory workspace. The browser cannot run commands on the host through this route. `python main.py --mode cli` starts the real terminal on your own machine.
+
+Run `python -m pytest -q test_preview.py`. Tests cover supported commands, a host file with the same name, invalid input and unsupported operations.
+
+**Before a wider release**
+
+Review local command confirmations separately. Keep CLI execution off public endpoints. The tutorial does not evaluate agent accuracy.
+
 ## 🚀 What This Project Does
 
 Synapse provides a fully functional terminal environment that runs in two modes: a classic **Command-Line Interface (CLI)** and a modern **Web Interface** accessible from your browser. The standout feature is its AI integration with Google's Gemini, allowing you to execute commands by typing in plain English.
