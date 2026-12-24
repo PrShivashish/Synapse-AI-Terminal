@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function() {
             container.classList.remove('executing');
             statusElement.textContent = 'Error';
             const errorMessage = `Network error: ${error.message}`;
-            addToOutput(`<div class="command-output error-output">${errorMessage}</div>`);
+            addToOutput(`<div class="command-output error-output">${escapeHtml(errorMessage)}</div>`);
             speak('error', errorMessage);
         });
     }

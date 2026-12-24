@@ -156,10 +156,9 @@ class Shell(Cmd):
             commands = parse_nl(line)
             
             if commands:
-                self.stdout.write(f"\r{Fore.CYAN}🧠 AI interpreted: {' && '.join(commands)}{Style.RESET_ALL}\n")
-                for i, cmd in enumerate(commands):
-                    self.stdout.write(f"{Fore.BLUE}⚡ Executing ({i+1}/{len(commands)}): {cmd}{Style.RESET_ALL}\n")
-                    self.execute_single_command(cmd)
+                self.stdout.write("Suggested commands only. Review before typing a command yourself.\n")
+                for cmd in commands:
+                    self.stdout.write(ascii(cmd) + "\n")
             else:
                 self.stdout.write(f"\r{Fore.RED}❓ Unknown command: {cmd_name}{Style.RESET_ALL}\n")
         except KeyboardInterrupt:

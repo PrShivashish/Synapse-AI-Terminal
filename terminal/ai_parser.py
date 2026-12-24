@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
-import google.generativeai as genai
+import json
+import http.client
 
 load_dotenv()
 
@@ -252,7 +253,7 @@ def try_ai_parsing(text):
         return []
     
     # Configure Google Gemini API
-    genai.configure(api_key=api_key)
+
     prompt = (
         "Convert this user instruction into simple shell commands. "
         "IMPORTANT: Use only these exact commands and syntax:\n"
@@ -283,26 +284,22 @@ def try_ai_parsing(text):
     
     try:
         # Use GenerativeModel for Gemini with timeout and safety settings
-        model = genai.GenerativeModel('gemini-1.5-flash')
-        
-        # Add generation config for better control
-        generation_config = {
-            "temperature": 0.1,
-            "top_p": 0.8,
-            "top_k": 40,
-            "max_output_tokens": 100,
-        }
-        
-        response = model.generate_content(
-            prompt,
-            generation_config=generation_config,
-            stream=False
-        )
-        
-        if not response or not response.text:
-            return []
-            
-        content = response.text.strip()
+        conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=35)
+        try:
+            body = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0, "maxOutputTokens": 256,
+                                     "thinkingConfig": {"thinkingLevel": "minimal"}},
+            })
+            conn.request("POST", "/v1beta/models/gemini-3.1-flash-lite:generateContent", body,
+                         {"x-goog-api-key": api_key, "Content-Type": "application/json"})
+            response = conn.getresponse()
+            if response.status != 200:
+                return []
+            parts = json.loads(response.read(65536))["candidates"][0]["content"]["parts"]
+            content = " ".join(p.get("text", "") for p in parts if not p.get("thought"))
+        finally:
+            conn.close()
         commands = [line.strip() for line in content.splitlines() if line.strip()]
         
         # Filter out any non-command text and explanations
@@ -319,5 +316,5 @@ def try_ai_parsing(text):
         return valid_commands[:3]  # Limit to max 3 commands to prevent issues
         
     except Exception as e:
-        print(f"AI parsing error: {e}")
+        print("AI parsing unavailable.")
         return []
