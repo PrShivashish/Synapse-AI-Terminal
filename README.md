@@ -1,3 +1,21 @@
+<!-- project-guide -->
+# Synapse · Terminal preview
+
+[**Open live project**](https://synapse-ai-terminal.onrender.com/) · [Browse source](https://github.com/PrShivashish/Synapse-AI-Terminal/tree/main) · [Commit history](https://github.com/PrShivashish/Synapse-AI-Terminal/commits/main/)
+
+Start in the hosted preview. Compare the command preview tests with the separate local file-command tests before running anything on your machine.
+
+<details>
+<summary><strong>Follow the implementation</strong></summary>
+
+[test_preview.py](./test_preview.py) → [terminal](./terminal) → [test_file_commands.py](./test_file_commands.py)
+
+</details>
+
+<!-- /project-guide -->
+
+---
+
 # 🧠 Synapse - An AI Powered Terminal
 
 [![Python Version][python-badge]][python-link]
